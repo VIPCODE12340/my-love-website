@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd6e8, #c6f7ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: rgba(255,255,255,0.92);
+  padding: 28px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  animation: float 4s ease-in-out infinite;
+  max-width: 340px;
+}
+
+h1 {
+  color: #ff7aa2;
+}
+
+p {
+  color: #555;
+  font-size: 14.8px;
+  line-height: 1.6;
+}
+
+button {
+  margin-top: 18px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background: #ff7aa2;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 20px rgba(255,122,162,0.4);
+}
+
+.cat {
+  width: 120px;
+  margin: 12px auto;
+  animation: bounce 2s infinite;
+}
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: fall linear infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fall {
+  from { transform: translateY(-10vh); }
+  to { transform: translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <img class="cat" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="cute cat">
+
+  <h1>Hii my love 🤍</h1>
+
+  <p>
+    I really love your messages and the time we spend together online 🤍  
+    Every moment with you makes me feel comfortable, calm, and genuinely happy.
+    <br><br>
+    I’m so grateful to have you in my life, and I truly appreciate everything about you 💕  
+    You mean more to me than you know.
+    <br><br>
+    I love you so much, and I really hope one day we get to meet in real life ✨🤍
+  </p>
+
+  <button onclick="showLove()">Tap here 🤍</button>
+</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5c35df4f8b.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("music");
+
+function showLove() {
+  music.play();
+  alert("This is just for you 🤍");
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "🤍";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 380);
+</script>
+
+</body>
+</html>
